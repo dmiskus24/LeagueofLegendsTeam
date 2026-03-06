@@ -7,21 +7,14 @@
   <style>
     :root {
       --bg: #08101f;
-      --bg-soft: #101a31;
       --card: #16213d;
       --card-2: #0f1730;
       --border: #2d3c68;
       --text: #eef2ff;
       --muted: #a9b4d0;
-      --accent: #6ea8fe;
-      --accent-2: #8b5cf6;
-      --good: #22c55e;
-      --warn: #f59e0b;
-      --bad: #ef4444;
       --shadow: 0 20px 50px rgba(0,0,0,0.35);
       --radius: 20px;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -29,288 +22,112 @@
       background: linear-gradient(180deg, #09101d, #0b1020 30%, #09111f 100%);
       color: var(--text);
     }
-
-    .wrap { max-width: 1440px; margin: 0 auto; padding: 24px; }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 20px;
-      align-items: end;
-      margin-bottom: 24px;
-    }
-
+    .wrap { max-width: 1450px; margin: 0 auto; padding: 24px; }
+    .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: end; margin-bottom: 24px; }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #dbe7ff;
-      border: 1px solid var(--border);
-      background: rgba(23,33,61,0.7);
-      padding: 8px 12px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #dbe7ff; border: 1px solid var(--border);
+      background: rgba(23,33,61,0.7); padding: 8px 12px; border-radius: 999px;
     }
-
     h1 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.02; margin: 12px 0; }
     .sub { color: var(--muted); max-width: 900px; line-height: 1.6; }
-
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
-
     .btn, .file-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, #1d2a4f, #17213d);
-      color: var(--text);
-      padding: 12px 16px;
-      border-radius: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      appearance: none; border: 1px solid var(--border); background: linear-gradient(180deg, #1d2a4f, #17213d);
+      color: var(--text); padding: 12px 16px; border-radius: 16px; font-weight: 600; cursor: pointer;
+      box-shadow: var(--shadow); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     }
-
-    .btn.secondary { background: linear-gradient(180deg, #2d3b69, #1a2444); }
     .btn.ghost, .file-btn { background: rgba(15,23,48,0.85); box-shadow: none; }
-    .btn:hover, .file-btn:hover { filter: brightness(1.08); }
     .btn.small { padding: 10px 12px; border-radius: 12px; font-size: 0.92rem; box-shadow: none; }
-
     .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
     .stack { display: grid; gap: 24px; }
-
     .card {
       background: linear-gradient(180deg, rgba(23,33,61,0.96), rgba(15,23,48,0.96));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
     }
-
     .card h2 { margin: 0 0 16px; font-size: 1.2rem; }
-
     .player-grid { display: grid; gap: 14px; }
     .player-row {
-      display: grid;
-      grid-template-columns: 120px 150px 1fr;
-      gap: 14px;
-      padding: 14px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: rgba(9,16,33,0.55);
+      display: grid; grid-template-columns: 140px 160px 1fr; gap: 14px; padding: 14px;
+      border-radius: 18px; border: 1px solid var(--border); background: rgba(9,16,33,0.55);
     }
-
     label {
-      display: block;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 8px;
+      display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--muted); margin-bottom: 8px;
     }
-
     input, textarea, select {
-      width: 100%;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font: inherit;
+      width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; font: inherit;
     }
-
     textarea { min-height: 96px; resize: vertical; }
-
     .settings { display: grid; grid-template-columns: 1fr 180px; gap: 14px; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .stat {
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(9,16,33,0.5);
-    }
+    .stat { padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: rgba(9,16,33,0.5); }
     .stat .n { font-size: 2rem; font-weight: 800; margin-top: 8px; }
-
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badges, .tile-picks { display: flex; flex-wrap: wrap; gap: 8px; }
     .badge {
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(110,168,254,0.12);
-      border: 1px solid rgba(110,168,254,0.25);
-      color: #dbeafe;
-      font-size: 0.92rem;
+      padding: 8px 12px; border-radius: 999px; background: rgba(110,168,254,0.12);
+      border: 1px solid rgba(110,168,254,0.25); color: #dbeafe; font-size: 0.92rem;
     }
-
-    .tile-picks { display: flex; flex-wrap: wrap; gap: 10px; min-height: 52px; }
-
     .champ-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(15,23,48,0.9);
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px;
+      border: 1px solid var(--border); background: rgba(15,23,48,0.9);
     }
-    .champ-pill img {
-      width: 32px;
-      height: 32px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.12);
+    .champ-pill img, .comp-pick img {
+      width: 34px; height: 34px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
     }
     .champ-pill button {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: #ffb4b4;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 0 4px;
+      appearance: none; border: none; background: transparent; color: #ffb4b4; font-weight: 700; cursor: pointer; padding: 0 4px;
     }
-
-    .tile-picker-wrap {
-      margin-top: 12px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .picker-toolbar {
-      display: grid;
-      grid-template-columns: 1fr 160px 160px;
-      gap: 12px;
-    }
-
+    .tile-picker-wrap { margin-top: 12px; display: grid; gap: 12px; }
+    .picker-toolbar { display: grid; grid-template-columns: 1fr 170px 150px; gap: 12px; }
     .champion-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 10px;
-      max-height: 420px;
-      overflow: auto;
-      padding-right: 4px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px;
+      max-height: 420px; overflow: auto; padding-right: 4px;
     }
-
     .champion-tile {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
-      background: rgba(9,16,33,0.72);
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
-      text-align: center;
+      border: 1px solid var(--border); border-radius: 16px; padding: 10px; background: rgba(9,16,33,0.72);
+      cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease; text-align: center;
     }
     .champion-tile:hover { transform: translateY(-2px); border-color: rgba(110,168,254,0.7); }
-    .champion-tile.selected {
-      background: rgba(110,168,254,0.18);
-      border-color: rgba(110,168,254,0.8);
-      box-shadow: inset 0 0 0 1px rgba(110,168,254,0.35);
-    }
-    .champion-tile.disabled {
-      opacity: 0.45;
-      filter: grayscale(0.2);
-    }
+    .champion-tile.selected { background: rgba(110,168,254,0.18); border-color: rgba(110,168,254,0.8); }
     .champion-tile img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-      margin-bottom: 8px;
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 8px;
     }
     .champion-name { font-size: 0.88rem; line-height: 1.2; }
-
     .notice, .warning, .error {
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 1px solid transparent;
-      line-height: 1.5;
+      padding: 14px 16px; border-radius: 16px; border: 1px solid transparent; line-height: 1.5;
     }
     .notice { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.28); }
     .warning { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.28); }
     .error { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.28); }
-
     .results-meta {
-      margin-bottom: 16px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: rgba(9,16,33,0.55);
-      color: var(--muted);
+      margin-bottom: 16px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border);
+      background: rgba(9,16,33,0.55); color: var(--muted);
     }
-
-    .result {
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(9,16,33,0.62);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .result-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: start;
-      margin-bottom: 14px;
-    }
+    .result { border: 1px solid var(--border); border-radius: 18px; background: rgba(9,16,33,0.62); padding: 16px; margin-bottom: 14px; }
+    .result-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 14px; }
     .rank { color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; }
     .score { font-size: 2rem; font-weight: 800; margin-top: 6px; }
     .premium {
-      display: inline-flex;
-      align-items: center;
-      height: fit-content;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #7c3aed, #5b21b6);
-      font-weight: 700;
-      font-size: 0.9rem;
+      display: inline-flex; align-items: center; height: fit-content; padding: 8px 12px; border-radius: 999px;
+      background: linear-gradient(180deg, #7c3aed, #5b21b6); font-weight: 700; font-size: 0.9rem;
     }
-
     .comp-list { display: grid; gap: 10px; margin-bottom: 14px; }
     .comp-pick {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(15,23,48,0.75);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px;
+      border-radius: 14px; border: 1px solid var(--border); background: rgba(15,23,48,0.75);
     }
-    .comp-pick img {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      margin-right: 10px;
-      object-fit: cover;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-    .pick-left, .pick-right { display: flex; align-items: center; }
+    .pick-left, .pick-right { display: flex; align-items: center; gap: 10px; }
     .small { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
     .champ { font-size: 1.06rem; font-weight: 700; }
-
     .results-scroll, .validation-scroll { max-height: 78vh; overflow: auto; padding-right: 4px; }
-    .footer-note { margin-top: 12px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .footer-note, .muted { color: var(--muted); }
     .split-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .hidden { display: none !important; }
-    .muted { color: var(--muted); }
-
-    @media (max-width: 1100px) {
-      .hero, .grid { grid-template-columns: 1fr; }
-      .actions { justify-content: flex-start; }
-    }
-    @media (max-width: 860px) {
-      .player-row, .settings, .stats, .picker-toolbar { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 720px) {
-      .wrap { padding: 16px; }
-      .result-head { flex-direction: column; }
-      .champion-grid { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); }
-    }
+    @media (max-width: 1100px) { .hero, .grid { grid-template-columns: 1fr; } .actions { justify-content: flex-start; } }
+    @media (max-width: 860px) { .player-row, .settings, .stats, .picker-toolbar { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .wrap { padding: 16px; } .result-head { flex-direction: column; } .champion-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } }
   </style>
 </head>
 <body>
@@ -318,18 +135,13 @@
     <section class="hero">
       <div>
         <div class="pill">League of Legends Draft Optimizer</div>
-        <h1>Full champion pool with clickable champion tiles</h1>
-        <p class="sub">
-          This version auto-loads the complete current champion roster from Riot Data Dragon at runtime, then lets you build each player pool by clicking champion image tiles instead of typing names manually.
-        </p>
+        <h1>Full champion pool with larger synergy model</h1>
+        <p class="sub">This version fixes the champion search input, uses clickable champion tiles, auto-loads the current Riot roster, and classifies champions into top, jungle, middle, bottom, and support.</p>
       </div>
       <div class="actions">
-        <button id="runOptimizerBtn" class="btn secondary">Run optimizer</button>
+        <button id="runOptimizerBtn" class="btn">Run optimizer</button>
         <button id="exportWorkspaceBtn" class="btn ghost">Export workspace</button>
-        <label class="file-btn">
-          Import workspace
-          <input id="workspaceFileInput" type="file" accept="application/json" class="hidden" />
-        </label>
+        <label class="file-btn">Import workspace<input id="workspaceFileInput" type="file" accept="application/json" class="hidden" /></label>
       </div>
     </section>
 
@@ -352,8 +164,8 @@
               <label for="topNInput">Number of results</label>
               <input id="topNInput" type="number" min="1" max="50" value="10" />
               <div class="split-actions">
-                <button id="generateBtn" class="btn secondary">Generate comps</button>
-                <button id="resetSampleBtn" class="btn ghost">Reset synergy sample</button>
+                <button id="generateBtn" class="btn">Generate comps</button>
+                <button id="resetSampleBtn" class="btn ghost">Reset model</button>
               </div>
             </div>
           </div>
@@ -362,59 +174,33 @@
         <div class="card">
           <h2>Dataset manager</h2>
           <div class="stats">
-            <div class="stat">
-              <div class="muted">Known champions</div>
-              <div id="knownChampionCount" class="n">0</div>
-            </div>
-            <div class="stat">
-              <div class="muted">Unique champs in pools</div>
-              <div id="uniquePoolCount" class="n">0</div>
-            </div>
-            <div class="stat">
-              <div class="muted">Synergy pairs</div>
-              <div id="synergyPairCount" class="n">0</div>
-            </div>
+            <div class="stat"><div class="muted">Known champions</div><div id="knownChampionCount" class="n">0</div></div>
+            <div class="stat"><div class="muted">Unique champs in pools</div><div id="uniquePoolCount" class="n">0</div></div>
+            <div class="stat"><div class="muted">Synergy pairs</div><div id="synergyPairCount" class="n">0</div></div>
           </div>
-
           <div style="margin-top:16px;">
             <label>Champion names currently in pools</label>
             <div id="poolChampionBadges" class="badges"></div>
           </div>
-
           <div style="margin-top:18px;">
             <label for="datasetTextarea">Import custom synergy dataset JSON</label>
             <textarea id="datasetTextarea" style="min-height:220px;" placeholder='{
-  "champions": {
-    "Ahri": { "roles": ["MID"], "tags": ["pick", "magic", "mobility"] }
-  },
-  "synergy": {
-    "Ahri|Sejuani": 7.2
-  },
-  "antiBanPriority": {
-    "Ahri": 6
-  }
+  "champions": { "Ahri": { "roles": ["MID"], "tags": ["pick", "magic"] } },
+  "synergy": { "Ahri|Sejuani": 7.2 },
+  "antiBanPriority": { "Ahri": 6 }
 }'></textarea>
             <div class="split-actions">
-              <button id="loadDatasetBtn" class="btn secondary">Load dataset</button>
+              <button id="loadDatasetBtn" class="btn">Load dataset</button>
               <button id="downloadSampleBtn" class="btn ghost">Download sample schema</button>
             </div>
-            <p class="footer-note">
-              The champion roster and images come from Riot Data Dragon. The optimizer scoring still uses your imported synergy data or the bundled sample dataset.
-            </p>
+            <p class="footer-note">The app now expands the model across the full roster with role mapping and heuristic synergy, even when a specific champion pair is not explicitly listed.</p>
           </div>
         </div>
       </div>
 
       <div class="stack">
-        <div class="card">
-          <h2>Validation</h2>
-          <div id="validationBox"></div>
-        </div>
-
-        <div class="card">
-          <h2>Optimizer results</h2>
-          <div id="resultsBox"></div>
-        </div>
+        <div class="card"><h2>Validation</h2><div id="validationBox"></div></div>
+        <div class="card"><h2>Optimizer results</h2><div id="resultsBox"></div></div>
       </div>
     </section>
   </div>
@@ -422,14 +208,33 @@
   <script>
     const ROLE_ORDER = ["TOP", "JGL", "MID", "ADC", "SUP"];
     const ROLE_OPTIONS = ["ALL", "TOP", "JGL", "MID", "ADC", "SUP"];
+    const ROLE_LABELS = { ALL: "All roles", TOP: "Top", JGL: "Jungle", MID: "Middle", ADC: "Bottom", SUP: "Support" };
 
     const DEFAULT_PLAYERS = [
-      { id: 1, role: "TOP", name: "Top", selectedChampions: ["Ornn", "Renekton", "Aatrox", "Gnar"], search: "", filterRole: "ALL" },
-      { id: 2, role: "JGL", name: "Jungle", selectedChampions: ["Sejuani", "Jarvan IV", "Vi", "Maokai"], search: "", filterRole: "ALL" },
-      { id: 3, role: "MID", name: "Mid", selectedChampions: ["Ahri", "Orianna", "Taliyah", "Sylas"], search: "", filterRole: "ALL" },
-      { id: 4, role: "ADC", name: "ADC", selectedChampions: ["Jinx", "Xayah", "Ashe", "Kai'Sa"], search: "", filterRole: "ALL" },
-      { id: 5, role: "SUP", name: "Support", selectedChampions: ["Rakan", "Nautilus", "Thresh", "Lulu"], search: "", filterRole: "ALL" },
+      { id: 1, role: "TOP", name: "Top", selectedChampions: ["Ornn", "Renekton", "Aatrox", "Gnar"], search: "", filterRole: "TOP" },
+      { id: 2, role: "JGL", name: "Jungle", selectedChampions: ["Sejuani", "Jarvan IV", "Vi", "Maokai"], search: "", filterRole: "JGL" },
+      { id: 3, role: "MID", name: "Middle", selectedChampions: ["Ahri", "Orianna", "Taliyah", "Sylas"], search: "", filterRole: "MID" },
+      { id: 4, role: "ADC", name: "Bottom", selectedChampions: ["Jinx", "Xayah", "Ashe", "Kai'Sa"], search: "", filterRole: "ADC" },
+      { id: 5, role: "SUP", name: "Support", selectedChampions: ["Rakan", "Nautilus", "Thresh", "Lulu"], search: "", filterRole: "SUP" }
     ];
+
+    const FULL_ROLE_MAP = {
+      "Aatrox":["TOP"],"Ahri":["MID"],"Akali":["MID","TOP"],"Akshan":["MID","TOP"],"Alistar":["SUP"],"Amumu":["JGL","SUP"],"Anivia":["MID"],"Annie":["MID","SUP"],"Aphelios":["ADC"],"Ashe":["ADC","SUP"],"Aurelion Sol":["MID"],"Aurora":["MID","TOP"],"Azir":["MID"],
+      "Bard":["SUP"],"Bel'Veth":["JGL"],"Blitzcrank":["SUP"],"Brand":["SUP","MID","JGL"],"Braum":["SUP"],"Briar":["JGL","TOP"],"Caitlyn":["ADC"],"Camille":["TOP","JGL"],"Cassiopeia":["MID","TOP"],"Cho'Gath":["TOP","MID"],"Corki":["MID","ADC"],
+      "Darius":["TOP"],"Diana":["JGL","MID"],"Dr. Mundo":["TOP","JGL"],"Draven":["ADC"],"Ekko":["JGL","MID"],"Elise":["JGL"],"Evelynn":["JGL"],"Ezreal":["ADC","MID"],"Fiddlesticks":["JGL","SUP"],"Fiora":["TOP"],"Fizz":["MID"],
+      "Galio":["MID","SUP"],"Gangplank":["TOP"],"Garen":["TOP"],"Gnar":["TOP"],"Gragas":["TOP","JGL","MID"],"Graves":["JGL","TOP"],"Gwen":["TOP","JGL"],"Hecarim":["JGL"],"Heimerdinger":["TOP","MID","SUP"],"Hwei":["MID","SUP"],
+      "Illaoi":["TOP"],"Irelia":["TOP","MID"],"Ivern":["JGL"],"Janna":["SUP"],"Jarvan IV":["JGL","TOP"],"Jax":["TOP","JGL"],"Jayce":["TOP","MID"],"Jhin":["ADC","SUP"],"Jinx":["ADC"],"K'Sante":["TOP"],"Kai'Sa":["ADC"],"Kalista":["ADC"],"Karma":["SUP","MID","TOP"],"Karthus":["JGL","ADC","MID"],
+      "Kassadin":["MID"],"Katarina":["MID"],"Kayle":["TOP","MID"],"Kayn":["JGL"],"Kennen":["TOP","MID"],"Kha'Zix":["JGL"],"Kindred":["JGL"],"Kled":["TOP"],"Kog'Maw":["ADC","MID"],"LeBlanc":["MID"],"Lee Sin":["JGL","TOP"],"Leona":["SUP"],"Lillia":["JGL","TOP"],"Lissandra":["MID","TOP"],"Lucian":["ADC","MID"],"Lulu":["SUP","TOP"],"Lux":["SUP","MID"],
+      "Malphite":["TOP","MID"],"Malzahar":["MID"],"Maokai":["JGL","SUP","TOP"],"Master Yi":["JGL"],"Milio":["SUP"],"Miss Fortune":["ADC","SUP"],"Mordekaiser":["TOP"],"Morgana":["SUP","JGL","MID"],"Naafiri":["MID","JGL"],"Nami":["SUP"],"Nasus":["TOP"],"Nautilus":["SUP","JGL"],"Neeko":["MID","SUP"],"Nidalee":["JGL","TOP"],"Nilah":["ADC"],"Nocturne":["JGL","TOP"],"Nunu & Willump":["JGL"],
+      "Olaf":["TOP","JGL"],"Orianna":["MID"],"Ornn":["TOP"],"Pantheon":["SUP","MID","TOP","JGL"],"Poppy":["TOP","JGL","SUP"],"Pyke":["SUP","MID"],"Qiyana":["MID","JGL"],"Quinn":["TOP","ADC"],"Rakan":["SUP"],"Rammus":["JGL"],"Rek'Sai":["JGL","TOP"],"Rell":["SUP","JGL"],"Renata Glasc":["SUP"],"Renekton":["TOP"],"Rengar":["JGL","TOP"],"Riven":["TOP"],"Rumble":["TOP","MID","JGL"],"Ryze":["MID","TOP"],
+      "Samira":["ADC"],"Sejuani":["JGL","TOP"],"Senna":["SUP","ADC"],"Seraphine":["SUP","ADC","MID"],"Sett":["TOP","SUP","MID"],"Shaco":["JGL","SUP"],"Shen":["TOP","SUP"],"Shyvana":["JGL","TOP"],"Singed":["TOP","MID"],"Sion":["TOP"],"Sivir":["ADC"],"Skarner":["JGL","TOP"],"Smolder":["ADC","MID"],"Sona":["SUP"],"Soraka":["SUP"],"Swain":["SUP","MID","ADC"],"Sylas":["MID","JGL"],"Syndra":["MID"],
+      "Tahm Kench":["SUP","TOP"],"Taliyah":["MID","JGL"],"Talon":["MID","JGL"],"Taric":["SUP"],"Teemo":["TOP","SUP","MID"],"Thresh":["SUP"],"Tristana":["ADC","MID"],"Trundle":["JGL","TOP"],"Tryndamere":["TOP","MID"],"Twisted Fate":["MID","ADC"],"Twitch":["ADC","SUP"],"Udyr":["JGL","TOP"],"Urgot":["TOP"],"Varus":["ADC","MID"],"Vayne":["ADC","TOP"],"Veigar":["MID","SUP","ADC"],"Vel'Koz":["SUP","MID"],"Vex":["MID"],"Vi":["JGL"],"Viego":["JGL","MID"],"Viktor":["MID"],"Vladimir":["MID","TOP"],"Volibear":["JGL","TOP"],
+      "Warwick":["JGL","TOP"],"Wukong":["TOP","JGL"],"Xayah":["ADC"],"Xerath":["SUP","MID"],"Xin Zhao":["JGL"],"Yasuo":["MID","TOP","ADC"],"Yone":["MID","TOP"],"Yorick":["TOP"],"Yuumi":["SUP"],"Zac":["JGL","TOP","SUP"],"Zed":["MID","JGL"],"Zeri":["ADC"],"Ziggs":["ADC","MID"],"Zilean":["SUP","MID"],"Zoe":["MID"],"Zyra":["SUP","JGL","MID"]
+    };
+
+    const CLASS_TAGS = {
+      Assassin:["pick","burst","ad"], Fighter:["skirmish","dive","ad"], Mage:["magic","poke"], Marksman:["range","carry","ad"], Support:["peel","utility"], Tank:["frontline","tank","engage"]
+    };
 
     const SAMPLE_DATA = {
       champions: {
@@ -453,64 +258,75 @@
         "Nautilus": { roles: ["SUP"], tags: ["engage", "tank", "pick"] },
         "Thresh": { roles: ["SUP"], tags: ["pick", "peel", "playmaking"] },
         "Lulu": { roles: ["SUP"], tags: ["enchanter", "protect", "scaling"] },
+        "Leona": { roles: ["SUP"], tags: ["engage", "pick", "tank"] },
+        "Braum": { roles: ["SUP"], tags: ["protect", "frontline", "peel"] },
+        "Alistar": { roles: ["SUP"], tags: ["engage", "frontline", "tank"] },
+        "Jhin": { roles: ["ADC"], tags: ["pick", "range", "ad"] },
+        "Ezreal": { roles: ["ADC"], tags: ["poke", "range", "ad"] },
+        "Varus": { roles: ["ADC","MID"], tags: ["poke", "pick", "ad"] },
+        "Lucian": { roles: ["ADC","MID"], tags: ["burst", "lane", "ad"] },
+        "Caitlyn": { roles: ["ADC"], tags: ["range", "lane", "ad"] },
+        "Aphelios": { roles: ["ADC"], tags: ["hypercarry", "range", "scaling"] },
+        "Draven": { roles: ["ADC"], tags: ["lane", "snowball", "ad"] },
+        "Zeri": { roles: ["ADC"], tags: ["hypercarry", "mobility", "ad"] },
+        "Samira": { roles: ["ADC"], tags: ["dive", "snowball", "ad"] },
+        "Senna": { roles: ["SUP","ADC"], tags: ["range", "utility", "scaling"] },
+        "Seraphine": { roles: ["SUP","ADC","MID"], tags: ["teamfight", "magic", "protect"] },
+        "Sivir": { roles: ["ADC"], tags: ["waveclear", "teamfight", "ad"] },
+        "Kog'Maw": { roles: ["ADC"], tags: ["hypercarry", "range", "magic"] },
+        "Vayne": { roles: ["ADC","TOP"], tags: ["hypercarry", "mobility", "ad"] },
+        "Rell": { roles: ["SUP","JGL"], tags: ["engage", "teamfight", "tank"] },
+        "Milio": { roles: ["SUP"], tags: ["protect", "enchanter", "range"] },
+        "Renata Glasc": { roles: ["SUP"], tags: ["peel", "counterengage", "utility"] },
+        "Morgana": { roles: ["SUP","JGL","MID"], tags: ["pick", "counterengage", "magic"] },
+        "Lux": { roles: ["SUP","MID"], tags: ["poke", "pick", "magic"] },
+        "Karma": { roles: ["SUP","MID","TOP"], tags: ["poke", "protect", "utility"] },
+        "Nami": { roles: ["SUP"], tags: ["protect", "utility", "pick"] },
+        "Soraka": { roles: ["SUP"], tags: ["protect", "scaling", "heal"] },
+        "Taric": { roles: ["SUP"], tags: ["protect", "frontline", "counterengage"] },
+        "Blitzcrank": { roles: ["SUP"], tags: ["pick", "engage", "tank"] },
+        "Zyra": { roles: ["SUP","JGL","MID"], tags: ["poke", "control", "magic"] },
+        "Xerath": { roles: ["SUP","MID"], tags: ["poke", "range", "magic"] },
+        "Veigar": { roles: ["MID","SUP","ADC"], tags: ["scaling", "pick", "magic"] },
+        "Azir": { roles: ["MID"], tags: ["teamfight", "range", "magic"] },
+        "Syndra": { roles: ["MID"], tags: ["burst", "pick", "magic"] },
+        "Viktor": { roles: ["MID"], tags: ["scaling", "teamfight", "magic"] },
+        "Ryze": { roles: ["MID","TOP"], tags: ["roam", "scaling", "magic"] },
+        "Talon": { roles: ["MID","JGL"], tags: ["roam", "burst", "ad"] },
+        "Qiyana": { roles: ["MID","JGL"], tags: ["burst", "pick", "ad"] },
+        "Lissandra": { roles: ["MID","TOP"], tags: ["engage", "pick", "magic"] },
+        "Galio": { roles: ["MID","SUP"], tags: ["counterengage", "frontline", "magic"] },
+        "Yone": { roles: ["MID","TOP"], tags: ["skirmish", "ad", "dive"] },
+        "Yasuo": { roles: ["MID","TOP","ADC"], tags: ["skirmish", "ad", "followup"] },
+        "Akali": { roles: ["MID","TOP"], tags: ["burst", "magic", "dive"] },
+        "LeBlanc": { roles: ["MID"], tags: ["pick", "burst", "magic"] },
+        "Hwei": { roles: ["MID","SUP"], tags: ["poke", "control", "magic"] },
+        "Smolder": { roles: ["ADC","MID"], tags: ["scaling", "poke", "ad"] }
       },
       synergy: {
-        "Ornn|Sejuani": 6,
-        "Ornn|Orianna": 4,
-        "Ornn|Jinx": 5,
-        "Renekton|Jarvan IV": 5,
-        "Renekton|Taliyah": 5,
-        "Aatrox|Orianna": 3,
-        "Gnar|Sejuani": 5,
-        "Gnar|Ahri": 3,
-        "Sejuani|Ahri": 5,
-        "Sejuani|Orianna": 7,
-        "Sejuani|Jinx": 4,
-        "Jarvan IV|Orianna": 12,
-        "Jarvan IV|Kai'Sa": 8,
-        "Jarvan IV|Rakan": 6,
-        "Vi|Ahri": 8,
-        "Vi|Kai'Sa": 8,
-        "Maokai|Jinx": 5,
-        "Maokai|Orianna": 6,
-        "Ahri|Ashe": 4,
-        "Ahri|Nautilus": 5,
-        "Orianna|Rakan": 8,
-        "Orianna|Nautilus": 5,
-        "Taliyah|Nautilus": 6,
-        "Sylas|Rakan": 4,
-        "Jinx|Lulu": 11,
-        "Jinx|Thresh": 7,
-        "Xayah|Rakan": 14,
-        "Ashe|Nautilus": 8,
-        "Kai'Sa|Rakan": 8,
-        "Kai'Sa|Nautilus": 6,
-        "Renekton|Lulu": -2,
-        "Aatrox|Lulu": -1,
-        "Jinx|Jarvan IV": -1,
-        "Xayah|Lulu": 2,
-        "Ashe|Thresh": 6,
-        "Ornn|Lulu": 2,
+        "Jarvan IV|Orianna": 12, "Xayah|Rakan": 14, "Jinx|Lulu": 11, "Jinx|Thresh": 7, "Kai'Sa|Rakan": 8,
+        "Kai'Sa|Nautilus": 6, "Ashe|Nautilus": 8, "Varus|Nautilus": 7, "Lucian|Nami": 12, "Caitlyn|Lux": 9,
+        "Caitlyn|Morgana": 8, "Aphelios|Thresh": 9, "Aphelios|Lulu": 8, "Zeri|Lulu": 8, "Draven|Nautilus": 9,
+        "Jhin|Leona": 8, "Jhin|Nautilus": 8, "Ezreal|Karma": 6, "Senna|Tahm Kench": 11, "Samira|Rell": 10,
+        "Samira|Nautilus": 9, "Kog'Maw|Lulu": 12, "Vayne|Lulu": 8, "Sejuani|Ahri": 5, "Sejuani|Orianna": 7,
+        "Sejuani|Jinx": 4, "Vi|Ahri": 8, "Vi|Kai'Sa": 8, "Maokai|Jinx": 5, "Maokai|Orianna": 6,
+        "Taliyah|Nautilus": 6, "Ahri|Nautilus": 5, "Orianna|Rakan": 8, "Orianna|Nautilus": 5, "Sylas|Rakan": 4,
+        "Gnar|Sejuani": 5, "Gnar|Ahri": 3, "Renekton|Jarvan IV": 5, "Renekton|Taliyah": 5, "Aatrox|Orianna": 3,
+        "Ornn|Sejuani": 6, "Ornn|Orianna": 4, "Ornn|Jinx": 5, "Wukong|Yasuo": 9, "Rell|Yasuo": 8,
+        "Gragas|Yasuo": 8, "Rumble|Jarvan IV": 8, "Galio|Jarvan IV": 8, "Nocturne|Galio": 10, "Camille|Galio": 8,
+        "Vi|Galio": 8, "Twisted Fate|Nocturne": 8, "Taliyah|Pantheon": 7, "Lee Sin|LeBlanc": 7, "Kindred|Galio": 6,
+        "Lissandra|Viego": 6, "Azir|Rell": 8, "Azir|Sejuani": 6, "Hwei|Jhin": 7, "Hwei|Varus": 7,
+        "Smolder|Milio": 8, "Smolder|Braum": 6, "Lucian|Milio": 7, "Syndra|Lee Sin": 6, "Viktor|Sejuani": 6,
+        "Ryze|Maokai": 5, "Renekton|Nidalee": 10, "Jayce|Maokai": 5, "Varus|Ashe": 5,
+        "Renekton|Lulu": -2, "Aatrox|Lulu": -1, "Jinx|Jarvan IV": -1
       },
       antiBanPriority: {
-        "Xayah": 5,
-        "Rakan": 6,
-        "Jarvan IV": 4,
-        "Orianna": 4,
-        "Jinx": 5,
-        "Lulu": 4,
-        "Kai'Sa": 3,
-        "Nautilus": 3,
+        "Xayah": 5, "Rakan": 6, "Jarvan IV": 4, "Orianna": 4, "Jinx": 5, "Lulu": 4, "Kai'Sa": 3, "Nautilus": 3,
+        "Lucian": 4, "Nami": 4, "Rell": 4, "Sejuani": 4, "Azir": 4, "Vi": 4, "Smolder": 5, "Milio": 4
       }
     };
 
-    const TAG_BONUSES = {
-      frontToBack: 3,
-      engageDensity: 2,
-      magicPhysicalMix: 2,
-      protectCarry: 3,
-      pickComp: 2,
-    };
+    const TAG_BONUSES = { frontToBack: 3, engageDensity: 2, magicPhysicalMix: 2, protectCarry: 3, pickComp: 2 };
 
     const state = {
       players: normalizePlayers(loadStorage("lol-draft-players", DEFAULT_PLAYERS)),
@@ -520,28 +336,30 @@
       results: null,
       ddragonVersion: null,
       championCatalog: [],
-      championIndex: {},
+      championIndex: {}
     };
 
     function loadStorage(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
+      } catch { return fallback; }
+    }
+
+    function normalizeRole(role, allowAll = false) {
+      const alias = { TOP:"TOP", TOPLANE:"TOP", JGL:"JGL", JUNGLE:"JGL", MID:"MID", MIDDLE:"MID", ADC:"ADC", BOT:"ADC", BOTTOM:"ADC", SUP:"SUP", SUPPORT:"SUP", ALL:"ALL" };
+      const v = alias[String(role || "").toUpperCase()];
+      return v || (allowAll ? "ALL" : "TOP");
     }
 
     function normalizePlayers(players) {
       return (players || DEFAULT_PLAYERS).map((p, i) => ({
         id: p.id || i + 1,
-        role: p.role || ROLE_ORDER[i] || "TOP",
+        role: normalizeRole(p.role || ROLE_ORDER[i]),
         name: p.name || `Player ${i + 1}`,
-        selectedChampions: Array.isArray(p.selectedChampions)
-          ? p.selectedChampions
-          : parsePool(p.pool || ""),
+        selectedChampions: Array.isArray(p.selectedChampions) ? p.selectedChampions : [],
         search: p.search || "",
-        filterRole: p.filterRole || "ALL",
+        filterRole: normalizeRole(p.filterRole || p.role || ROLE_ORDER[i], true)
       }));
     }
 
@@ -552,49 +370,69 @@
       localStorage.setItem("lol-draft-topN", JSON.stringify(state.topN));
     }
 
-    function normChampionName(value) {
-      return String(value || "").trim().replace(/\s+/g, " ").replace(/’/g, "'");
-    }
+    function normChampionName(v) { return String(v || "").trim().replace(/\s+/g, " ").replace(/’/g, "'"); }
+    function pairKey(a, b) { return [a, b].sort((x, y) => x.localeCompare(y)).join("|"); }
+    function uniqueChampionsInPlayers(players) { return Array.from(new Set(players.flatMap(p => p.selectedChampions || []))).sort((a, b) => a.localeCompare(b)); }
+    function countTag(comp, championData, tag) { return comp.filter(p => championData[p.champion]?.tags?.includes(tag)).length; }
+    function tagSet(comp, championData) { const s = new Set(); comp.forEach(p => (championData[p.champion]?.tags || []).forEach(t => s.add(t))); return s; }
 
-    function parsePool(text) {
-      return String(text || "").split(",").map(normChampionName).filter(Boolean);
-    }
+    function getChampionMeta(name) { return state.championIndex[name] || null; }
+    function championImageUrl(imageFull) { return state.ddragonVersion && imageFull ? `https://ddragon.leagueoflegends.com/cdn/${state.ddragonVersion}/img/champion/${imageFull}` : ""; }
 
-    function pairKey(a, b) {
-      return [a, b].sort((x, y) => x.localeCompare(y)).join("|");
-    }
-
-    function countTag(comp, championData, tag) {
-      return comp.filter(p => championData[p.champion]?.tags?.includes(tag)).length;
-    }
-
-    function tagSet(comp, championData) {
+    function heuristicChampionData(name) {
+      const meta = getChampionMeta(name);
+      const roles = FULL_ROLE_MAP[name] || ["MID"];
       const tags = new Set();
-      comp.forEach(p => (championData[p.champion]?.tags || []).forEach(t => tags.add(t)));
-      return tags;
+      (meta?.tags || []).forEach(t => (CLASS_TAGS[t] || []).forEach(x => tags.add(x)));
+      if (roles.includes("SUP")) ["utility","peel"].forEach(x => tags.add(x));
+      if (roles.includes("ADC")) ["range","carry","ad"].forEach(x => tags.add(x));
+      if (roles.includes("JGL")) tags.add("roam");
+      const n = name.toLowerCase();
+      const patterns = [
+        [/(nautilus|leona|alistar|rell|rakan|amumu|maokai|sejuani|zac|ornn|malphite|jarvan|sion)/, ["engage","frontline","tank"]],
+        [/(lulu|milio|soraka|janna|sona|nami|yuumi|renata)/, ["protect","enchanter","scaling"]],
+        [/(ahri|syndra|leblanc|vi|nautilus|blitzcrank|pyke|thresh|ashe|varus|jhin|lissandra|morgana|lux)/, ["pick"]],
+        [/(orianna|azir|viktor|hwei|seraphine|rumble|kennen|miss fortune|aphelios|xayah)/, ["teamfight"]],
+        [/(yasuo|yone|camille|wukong|jarvan|vi|samira|nilah|akali|irelia|diana|nocturne|kaisa)/, ["dive"]],
+        [/(smolder|jinx|zeri|kog'maw|aphelios|vayne|sivir|veigar|ryze|kayle)/, ["hypercarry","scaling"]],
+        [/(ezreal|xerath|lux|jayce|ziggs|varus|karma|nidalee|zoe|hwei)/, ["poke"]],
+        [/(galio|braum|taric|poppy|tahm kench)/, ["counterengage"]]
+      ];
+      patterns.forEach(([re, vals]) => { if (re.test(n)) vals.forEach(v => tags.add(v)); });
+      return { roles, tags: Array.from(tags) };
     }
 
-    function uniqueChampionsInPlayers(players) {
-      return Array.from(new Set(players.flatMap(p => p.selectedChampions || []))).sort((a, b) => a.localeCompare(b));
-    }
-
-    function championRoleFit(champName, role, data) {
-      const roles = data.champions?.[champName]?.roles || [];
-      return roles.includes(role);
-    }
-
-    function validatePlayers(players, data) {
-      const warnings = [];
-      players.forEach((p) => {
-        (p.selectedChampions || []).forEach((champ) => {
-          if (!data.champions?.[champ]) {
-            warnings.push(`${p.name || p.role}: ${champ} is not in the loaded synergy dataset.`);
-          } else if (!championRoleFit(champ, p.role, data)) {
-            warnings.push(`${p.name || p.role}: ${champ} is not tagged for ${p.role} in the loaded synergy dataset.`);
-          }
-        });
+    function buildExpandedData(base) {
+      const data = JSON.parse(JSON.stringify(base));
+      data.champions = data.champions || {};
+      state.championCatalog.forEach(champ => {
+        const h = heuristicChampionData(champ.name);
+        if (!data.champions[champ.name]) data.champions[champ.name] = h;
+        else {
+          if (!data.champions[champ.name].roles?.length) data.champions[champ.name].roles = h.roles;
+          data.champions[champ.name].tags = Array.from(new Set([...(data.champions[champ.name].tags || []), ...h.tags]));
+        }
       });
-      return warnings;
+      return data;
+    }
+
+    function pairHeuristic(aData, bData, aName, bName) {
+      const a = new Set(aData.tags || []), b = new Set(bData.tags || []);
+      const has = (x, y) => (a.has(x) && b.has(y)) || (a.has(y) && b.has(x));
+      let bonus = 0;
+      if (has("engage", "teamfight")) bonus += 3;
+      if (has("engage", "hypercarry")) bonus += 2;
+      if (has("protect", "hypercarry")) bonus += 4;
+      if (has("pick", "pick")) bonus += 2;
+      if (has("poke", "poke")) bonus += 2;
+      if (has("dive", "dive")) bonus += 2;
+      if (has("counterengage", "hypercarry")) bonus += 2;
+      if ((aData.roles || []).includes("ADC") && (bData.roles || []).includes("SUP")) bonus += 1;
+      if ((aData.roles || []).includes("JGL") && (bData.roles || []).includes("MID")) bonus += 1.5;
+      if ((aData.roles || []).includes("TOP") && (bData.roles || []).includes("JGL")) bonus += 0.75;
+      const key = pairKey(aName, bName);
+      if (["Lucian|Nami","Xayah|Rakan","Jinx|Lulu","Kog'Maw|Lulu","Senna|Tahm Kench","Jarvan IV|Orianna"].includes(key)) bonus += 2;
+      return bonus;
     }
 
     function evaluateComp(comp, data, bannedSet) {
@@ -602,78 +440,46 @@
       const synergy = data.synergy || {};
       let score = 0;
       const details = [];
-
       for (let i = 0; i < comp.length; i++) {
         for (let j = i + 1; j < comp.length; j++) {
-          const a = comp[i].champion;
-          const b = comp[j].champion;
-          const s = Number(synergy[pairKey(a, b)] || 0);
-          score += s;
-          if (s !== 0) details.push(`${a} + ${b}: ${s > 0 ? "+" : ""}${s.toFixed(1)}`);
+          const a = comp[i].champion, b = comp[j].champion;
+          const direct = Number(synergy[pairKey(a, b)] || 0);
+          const heuristic = pairHeuristic(championData[a] || heuristicChampionData(a), championData[b] || heuristicChampionData(b), a, b);
+          const total = direct + heuristic;
+          score += total;
+          if (direct !== 0) details.push(`${a} + ${b}: ${direct > 0 ? "+" : ""}${direct.toFixed(1)}`);
+          else if (heuristic >= 2.5) details.push(`${a} + ${b}: heuristic +${heuristic.toFixed(1)}`);
         }
       }
-
       const tags = tagSet(comp, championData);
       const frontlineCount = countTag(comp, championData, "frontline") + countTag(comp, championData, "tank");
       const engageCount = countTag(comp, championData, "engage");
       const protectCount = countTag(comp, championData, "protect") + countTag(comp, championData, "peel");
-      const carryCount = countTag(comp, championData, "hypercarry") + countTag(comp, championData, "range");
+      const carryCount = countTag(comp, championData, "hypercarry") + countTag(comp, championData, "range") + countTag(comp, championData, "carry");
       const pickCount = countTag(comp, championData, "pick");
       const magicCount = countTag(comp, championData, "magic");
       const adCount = countTag(comp, championData, "ad");
-
-      if (frontlineCount >= 2 && (tags.has("hypercarry") || tags.has("teamfight"))) {
-        score += TAG_BONUSES.frontToBack;
-        details.push(`Front-to-back structure: +${TAG_BONUSES.frontToBack}`);
-      }
-      if (engageCount >= 2) {
-        score += TAG_BONUSES.engageDensity;
-        details.push(`Reliable engage density: +${TAG_BONUSES.engageDensity}`);
-      }
-      if (magicCount >= 1 && adCount >= 1) {
-        score += TAG_BONUSES.magicPhysicalMix;
-        details.push(`Mixed damage profile: +${TAG_BONUSES.magicPhysicalMix}`);
-      }
-      if (protectCount >= 1 && carryCount >= 1) {
-        score += TAG_BONUSES.protectCarry;
-        details.push(`Carry protection tools: +${TAG_BONUSES.protectCarry}`);
-      }
-      if (pickCount >= 2) {
-        score += TAG_BONUSES.pickComp;
-        details.push(`Pick potential layering: +${TAG_BONUSES.pickComp}`);
-      }
-
+      if (frontlineCount >= 2 && (tags.has("hypercarry") || tags.has("teamfight"))) { score += TAG_BONUSES.frontToBack; details.push(`Front-to-back structure: +${TAG_BONUSES.frontToBack}`); }
+      if (engageCount >= 2) { score += TAG_BONUSES.engageDensity; details.push(`Reliable engage density: +${TAG_BONUSES.engageDensity}`); }
+      if (magicCount >= 1 && adCount >= 1) { score += TAG_BONUSES.magicPhysicalMix; details.push(`Mixed damage profile: +${TAG_BONUSES.magicPhysicalMix}`); }
+      if (protectCount >= 1 && carryCount >= 1) { score += TAG_BONUSES.protectCarry; details.push(`Carry protection tools: +${TAG_BONUSES.protectCarry}`); }
+      if (pickCount >= 2) { score += TAG_BONUSES.pickComp; details.push(`Pick potential layering: +${TAG_BONUSES.pickComp}`); }
       const exposedPriority = comp.reduce((sum, pick) => sum + Number(data.antiBanPriority?.[pick.champion] || 0), 0);
       const banRelief = Array.from(bannedSet).reduce((sum, ban) => sum + Number(data.antiBanPriority?.[ban] || 0), 0) * 0.15;
       score += banRelief;
       if (banRelief > 0) details.push(`Enemy bans removed premium meta options: +${banRelief.toFixed(1)}`);
-
-      return {
-        score: Number((score - exposedPriority * 0.05).toFixed(2)),
-        details,
-        exposedPriority,
-      };
+      return { score: Number((score - exposedPriority * 0.05).toFixed(2)), details };
     }
 
-    function generateBestComps(players, bans, data, topN) {
+    function generateBestComps(players, bans, baseData, topN) {
+      const data = buildExpandedData(baseData);
       const bannedSet = new Set(String(bans || "").split(",").map(normChampionName).filter(Boolean));
-      const pools = players.map((p) => ({
-        ...p,
-        parsedPool: (p.selectedChampions || []).filter(champ => !bannedSet.has(champ)),
-      }));
-
-      if (pools.some((p) => p.parsedPool.length === 0)) {
-        return { error: "At least one player has no available champions after bans.", results: [], pools, bannedSet };
-      }
-
+      const pools = players.map(p => ({ ...p, parsedPool: (p.selectedChampions || []).filter(champ => !bannedSet.has(champ)) }));
+      if (pools.some(p => p.parsedPool.length === 0)) return { error: "At least one player has no available champions after bans.", results: [], totalEnumerated: 0 };
       const results = [];
       const used = new Set();
-
       function dfs(idx, current) {
-        if (idx === pools.length) {
-          results.push({ comp: [...current], ...evaluateComp(current, data, bannedSet) });
-          return;
-        }
+        if (idx === pools.length) { results.push({ comp: [...current], ...evaluateComp(current, data, bannedSet) }); return; }
         const player = pools[idx];
         for (const champ of player.parsedPool) {
           if (used.has(champ)) continue;
@@ -684,40 +490,20 @@
           used.delete(champ);
         }
       }
-
       dfs(0, []);
       results.sort((a, b) => b.score - a.score);
-      return {
-        error: results.length ? null : "No valid unique-champion compositions found.",
-        results: results.slice(0, topN),
-        totalEnumerated: results.length,
-        bannedSet,
-        pools,
-      };
+      return { error: results.length ? null : "No valid unique-champion compositions found.", results: results.slice(0, topN), totalEnumerated: results.length };
     }
 
     function el(tag, attrs = {}, children = []) {
       const node = document.createElement(tag);
       Object.entries(attrs).forEach(([k, v]) => {
         if (k === "class") node.className = v;
-        else if (k === "html") node.innerHTML = v;
         else if (k === "value") node.value = v;
         else node.setAttribute(k, v);
       });
-      [].concat(children).forEach(child => {
-        if (child == null) return;
-        node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
-      });
+      ([]).concat(children).forEach(child => { if (child != null) node.appendChild(typeof child === "string" ? document.createTextNode(child) : child); });
       return node;
-    }
-
-    function championImageUrl(imageFull) {
-      if (!state.ddragonVersion || !imageFull) return "";
-      return `https://ddragon.leagueoflegends.com/cdn/${state.ddragonVersion}/img/champion/${imageFull}`;
-    }
-
-    function getChampionMeta(name) {
-      return state.championIndex[name] || null;
     }
 
     async function loadChampionCatalog() {
@@ -726,153 +512,135 @@
         const versionsRes = await fetch("https://ddragon.leagueoflegends.com/api/versions.json");
         const versions = await versionsRes.json();
         state.ddragonVersion = versions[0];
-
         const champRes = await fetch(`https://ddragon.leagueoflegends.com/cdn/${state.ddragonVersion}/data/en_US/champion.json`);
         const payload = await champRes.json();
-
-        const roster = Object.values(payload.data || {}).map((champ) => ({
-          id: champ.id,
-          key: champ.key,
-          name: champ.name,
-          imageFull: champ.image?.full,
-          tags: champ.tags || [],
-          title: champ.title || "",
-        })).sort((a, b) => a.name.localeCompare(b.name));
-
+        const roster = Object.values(payload.data || {}).map(ch => ({ name: ch.name, imageFull: ch.image?.full, tags: ch.tags || [], title: ch.title || "" })).sort((a, b) => a.name.localeCompare(b.name));
         state.championCatalog = roster;
         state.championIndex = Object.fromEntries(roster.map(c => [c.name, c]));
-
         status.className = "notice";
         status.textContent = `Loaded ${roster.length} champions from Riot Data Dragon patch ${state.ddragonVersion}.`;
-
-        renderPlayers();
-        renderDatasetOverview();
-        renderValidation();
-        renderResults();
-      } catch (err) {
+        renderPlayers(); renderDatasetOverview(); renderValidation(); renderResults();
+      } catch (e) {
         status.className = "error";
-        status.textContent = "Could not load Riot champion data. The site can still run with saved selections, but champion tiles may be unavailable until the Data Dragon request succeeds.";
+        status.textContent = "Could not load Riot champion data. Champion tiles may be unavailable until the Data Dragon request succeeds.";
       }
+    }
+
+    function filteredChampionsForPlayer(player) {
+      const search = (player.search || "").trim().toLowerCase();
+      const role = normalizeRole(player.filterRole, true);
+      return state.championCatalog.filter(champ => {
+        const nameMatch = !search || champ.name.toLowerCase().includes(search);
+        const roleMatch = role === "ALL" || (FULL_ROLE_MAP[champ.name] || []).includes(role);
+        return nameMatch && roleMatch;
+      });
+    }
+
+    function renderSelectedForPlayer(index) {
+      const player = state.players[index];
+      const picks = document.getElementById(`selected-${player.id}`);
+      if (!picks) return;
+      picks.innerHTML = "";
+      if (!(player.selectedChampions || []).length) { picks.appendChild(el("div", { class: "muted" }, "No champions selected yet.")); return; }
+      player.selectedChampions.forEach(champName => {
+        const meta = getChampionMeta(champName);
+        const pill = el("div", { class: "champ-pill" });
+        if (meta?.imageFull) pill.appendChild(el("img", { src: championImageUrl(meta.imageFull), alt: champName }));
+        pill.appendChild(el("span", {}, champName));
+        const removeBtn = el("button", { type: "button" }, "×");
+        removeBtn.addEventListener("click", () => {
+          state.players[index].selectedChampions = state.players[index].selectedChampions.filter(c => c !== champName);
+          saveStorage(); renderSelectedForPlayer(index); renderChampionGrid(index); renderDatasetOverview(); renderValidation();
+        });
+        pill.appendChild(removeBtn);
+        picks.appendChild(pill);
+      });
+    }
+
+    function renderChampionGrid(index) {
+      const player = state.players[index];
+      const grid = document.getElementById(`grid-${player.id}`);
+      if (!grid) return;
+      grid.innerHTML = "";
+      const selected = new Set(player.selectedChampions || []);
+      filteredChampionsForPlayer(player).forEach(champ => {
+        const tile = el("button", { class: `champion-tile${selected.has(champ.name) ? " selected" : ""}`, type: "button", title: champ.title ? `${champ.name} — ${champ.title}` : champ.name });
+        tile.appendChild(el("img", { src: championImageUrl(champ.imageFull), alt: champ.name, loading: "lazy" }));
+        tile.appendChild(el("div", { class: "champion-name" }, champ.name));
+        tile.addEventListener("click", () => {
+          const current = new Set(state.players[index].selectedChampions || []);
+          if (current.has(champ.name)) current.delete(champ.name); else current.add(champ.name);
+          state.players[index].selectedChampions = Array.from(current).sort((a, b) => a.localeCompare(b));
+          saveStorage(); renderSelectedForPlayer(index); renderChampionGrid(index); renderDatasetOverview(); renderValidation();
+        });
+        grid.appendChild(tile);
+      });
     }
 
     function renderPlayers() {
       const container = document.getElementById("playersContainer");
       container.innerHTML = "";
-
       state.players.forEach((player, index) => {
         const row = el("div", { class: "player-row" });
 
         const roleBox = el("div");
         roleBox.appendChild(el("label", {}, "Role"));
-        const roleInput = el("input", { value: player.role });
-        roleInput.addEventListener("input", (e) => {
-          state.players[index].role = e.target.value.toUpperCase();
-          saveStorage();
-          renderValidation();
+        const roleSelect = el("select");
+        ROLE_ORDER.forEach(role => {
+          const opt = el("option", { value: role }, ROLE_LABELS[role]);
+          if (player.role === role) opt.selected = true;
+          roleSelect.appendChild(opt);
         });
-        roleBox.appendChild(roleInput);
+        roleSelect.addEventListener("change", e => { state.players[index].role = normalizeRole(e.target.value); saveStorage(); renderValidation(); });
+        roleBox.appendChild(roleSelect);
 
         const nameBox = el("div");
         nameBox.appendChild(el("label", {}, "Player"));
         const nameInput = el("input", { value: player.name });
-        nameInput.addEventListener("input", (e) => {
-          state.players[index].name = e.target.value;
-          saveStorage();
-          renderResults();
-          renderValidation();
-        });
+        nameInput.addEventListener("input", e => { state.players[index].name = e.target.value; saveStorage(); });
         nameBox.appendChild(nameInput);
 
         const pickBox = el("div");
         pickBox.appendChild(el("label", {}, "Champion pool"));
-
-        const picks = el("div", { class: "tile-picks" });
-        if ((player.selectedChampions || []).length === 0) {
-          picks.appendChild(el("div", { class: "muted" }, "No champions selected yet."));
-        } else {
-          player.selectedChampions.forEach((champName) => {
-            const meta = getChampionMeta(champName);
-            const pill = el("div", { class: "champ-pill" });
-            if (meta?.imageFull) pill.appendChild(el("img", { src: championImageUrl(meta.imageFull), alt: champName }));
-            pill.appendChild(el("span", {}, champName));
-            const removeBtn = el("button", { type: "button", title: `Remove ${champName}` }, "×");
-            removeBtn.addEventListener("click", () => {
-              state.players[index].selectedChampions = state.players[index].selectedChampions.filter(c => c !== champName);
-              saveStorage();
-              renderPlayers();
-              renderDatasetOverview();
-              renderValidation();
-            });
-            pill.appendChild(removeBtn);
-            picks.appendChild(pill);
-          });
-        }
-        pickBox.appendChild(picks);
+        pickBox.appendChild(el("div", { class: "tile-picks", id: `selected-${player.id}` }));
 
         const pickerWrap = el("div", { class: "tile-picker-wrap" });
         const toolbar = el("div", { class: "picker-toolbar" });
 
         const searchInput = el("input", { value: player.search || "", placeholder: "Search champion name" });
-        searchInput.addEventListener("input", (e) => {
+        searchInput.addEventListener("input", e => {
           state.players[index].search = e.target.value;
           saveStorage();
-          renderPlayers();
+          renderChampionGrid(index);
         });
 
         const filterSelect = el("select");
-        ROLE_OPTIONS.forEach((r) => {
-          const option = el("option", { value: r }, r === "ALL" ? "All roles" : r);
-          if ((player.filterRole || "ALL") === r) option.selected = true;
-          filterSelect.appendChild(option);
+        ROLE_OPTIONS.forEach(role => {
+          const opt = el("option", { value: role }, ROLE_LABELS[role]);
+          if ((player.filterRole || "ALL") === role) opt.selected = true;
+          filterSelect.appendChild(opt);
         });
-        filterSelect.addEventListener("change", (e) => {
-          state.players[index].filterRole = e.target.value;
+        filterSelect.addEventListener("change", e => {
+          state.players[index].filterRole = normalizeRole(e.target.value, true);
           saveStorage();
-          renderPlayers();
+          renderChampionGrid(index);
         });
 
-        const quickAddBtn = el("button", { class: "btn small ghost", type: "button" }, "Clear selections");
-        quickAddBtn.addEventListener("click", () => {
+        const clearBtn = el("button", { class: "btn small ghost", type: "button" }, "Clear selections");
+        clearBtn.addEventListener("click", () => {
           state.players[index].selectedChampions = [];
-          saveStorage();
-          renderPlayers();
-          renderDatasetOverview();
-          renderValidation();
+          saveStorage(); renderSelectedForPlayer(index); renderChampionGrid(index); renderDatasetOverview(); renderValidation();
         });
 
-        toolbar.append(searchInput, filterSelect, quickAddBtn);
+        toolbar.append(searchInput, filterSelect, clearBtn);
         pickerWrap.appendChild(toolbar);
-
-        const tileGrid = el("div", { class: "champion-grid" });
-        const search = (player.search || "").trim().toLowerCase();
-        const selected = new Set(player.selectedChampions || []);
-        const filtered = state.championCatalog.filter((champ) => {
-          const matchesSearch = !search || champ.name.toLowerCase().includes(search);
-          const matchesRole = (player.filterRole || "ALL") === "ALL" || (state.data.champions?.[champ.name]?.roles || []).includes(player.filterRole);
-          return matchesSearch && matchesRole;
-        });
-
-        filtered.forEach((champ) => {
-          const tile = el("button", { class: `champion-tile${selected.has(champ.name) ? " selected" : ""}`, type: "button", title: champ.title ? `${champ.name} — ${champ.title}` : champ.name });
-          tile.appendChild(el("img", { src: championImageUrl(champ.imageFull), alt: champ.name, loading: "lazy" }));
-          tile.appendChild(el("div", { class: "champion-name" }, champ.name));
-          tile.addEventListener("click", () => {
-            const current = new Set(state.players[index].selectedChampions || []);
-            if (current.has(champ.name)) current.delete(champ.name);
-            else current.add(champ.name);
-            state.players[index].selectedChampions = Array.from(current).sort((a, b) => a.localeCompare(b));
-            saveStorage();
-            renderPlayers();
-            renderDatasetOverview();
-            renderValidation();
-          });
-          tileGrid.appendChild(tile);
-        });
-
-        pickerWrap.appendChild(tileGrid);
+        pickerWrap.appendChild(el("div", { class: "champion-grid", id: `grid-${player.id}` }));
         pickBox.appendChild(pickerWrap);
+
         row.append(roleBox, nameBox, pickBox);
         container.appendChild(row);
+        renderSelectedForPlayer(index);
+        renderChampionGrid(index);
       });
     }
 
@@ -880,43 +648,36 @@
       document.getElementById("knownChampionCount").textContent = state.championCatalog.length || Object.keys(state.data.champions || {}).length;
       document.getElementById("uniquePoolCount").textContent = uniqueChampionsInPlayers(state.players).length;
       document.getElementById("synergyPairCount").textContent = Object.keys(state.data.synergy || {}).length;
-
       const badgeBox = document.getElementById("poolChampionBadges");
       badgeBox.innerHTML = "";
-      uniqueChampionsInPlayers(state.players).forEach((champ) => badgeBox.appendChild(el("span", { class: "badge" }, champ)));
+      uniqueChampionsInPlayers(state.players).forEach(ch => badgeBox.appendChild(el("span", { class: "badge" }, ch)));
     }
 
     function renderValidation() {
+      const expanded = buildExpandedData(state.data);
+      const warnings = [];
+      state.players.forEach(p => {
+        (p.selectedChampions || []).forEach(champ => {
+          const champData = expanded.champions?.[champ];
+          if (!champData) warnings.push(`${p.name}: ${champ} has no model data.`);
+          else if (!champData.roles.includes(p.role)) warnings.push(`${p.name}: ${champ} is not classified for ${ROLE_LABELS[p.role]}.`);
+        });
+      });
       const box = document.getElementById("validationBox");
-      const warnings = validatePlayers(state.players, state.data);
       box.innerHTML = "";
-
-      if (!warnings.length) {
-        box.appendChild(el("div", { class: "notice" }, "No synergy-dataset mismatches detected for the current pools."));
-        return;
-      }
-
+      if (!warnings.length) { box.appendChild(el("div", { class: "notice" }, "No role or model mismatches detected for the current pools.")); return; }
       const wrap = el("div", { class: "validation-scroll" });
-      warnings.forEach((w) => wrap.appendChild(el("div", { class: "warning", style: "margin-bottom:10px;" }, w)));
+      warnings.forEach(w => wrap.appendChild(el("div", { class: "warning", style: "margin-bottom:10px;" }, w)));
       box.appendChild(wrap);
     }
 
     function renderResults() {
       const box = document.getElementById("resultsBox");
       box.innerHTML = "";
-
-      if (!state.results) {
-        box.appendChild(el("div", { class: "results-meta" }, "Run the optimizer to generate the best team compositions."));
-        return;
-      }
-      if (state.results.error) {
-        box.appendChild(el("div", { class: "error" }, state.results.error));
-        return;
-      }
-
+      if (!state.results) { box.appendChild(el("div", { class: "results-meta" }, "Run the optimizer to generate the best team compositions.")); return; }
+      if (state.results.error) { box.appendChild(el("div", { class: "error" }, state.results.error)); return; }
       box.appendChild(el("div", { class: "results-meta" }, `Enumerated ${state.results.totalEnumerated} valid unique-champion comps.`));
       const scroll = el("div", { class: "results-scroll" });
-
       state.results.results.forEach((result, idx) => {
         const resultNode = el("div", { class: "result" });
         const head = el("div", { class: "result-head" });
@@ -926,35 +687,28 @@
         head.appendChild(left);
         head.appendChild(el("div", { class: "premium" }, "Premium comp"));
         resultNode.appendChild(head);
-
         const compList = el("div", { class: "comp-list" });
-        ROLE_ORDER.forEach((role) => {
-          const pick = result.comp.find((x) => x.role === role);
+        ROLE_ORDER.forEach(role => {
+          const pick = result.comp.find(x => x.role === role);
           if (!pick) return;
           const meta = getChampionMeta(pick.champion);
-
           const pickNode = el("div", { class: "comp-pick" });
           const leftBox = el("div", { class: "pick-left" });
           if (meta?.imageFull) leftBox.appendChild(el("img", { src: championImageUrl(meta.imageFull), alt: pick.champion }));
           const playerMeta = el("div");
-          playerMeta.appendChild(el("div", { class: "small" }, pick.role));
+          playerMeta.appendChild(el("div", { class: "small" }, ROLE_LABELS[pick.role]));
           playerMeta.appendChild(el("div", {}, pick.playerName));
           leftBox.appendChild(playerMeta);
-          const rightBox = el("div", { class: "pick-right champ" }, pick.champion);
-          pickNode.append(leftBox, rightBox);
+          pickNode.append(leftBox, el("div", { class: "pick-right champ" }, pick.champion));
           compList.appendChild(pickNode);
         });
         resultNode.appendChild(compList);
-
         resultNode.appendChild(el("div", { class: "small", style: "margin-bottom:10px;" }, "Why it scores well"));
         const reasons = el("div", { class: "badges" });
-        (result.details.length ? result.details : ["Neutral baseline comp"]).forEach((detail) => {
-          reasons.appendChild(el("span", { class: "badge" }, detail));
-        });
+        (result.details.length ? result.details : ["Neutral baseline comp"]).forEach(d => reasons.appendChild(el("span", { class: "badge" }, d)));
         resultNode.appendChild(reasons);
         scroll.appendChild(resultNode);
       });
-
       box.appendChild(scroll);
     }
 
@@ -967,9 +721,7 @@
       const blob = new Blob([JSON.stringify(value, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
+      a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
     }
 
@@ -977,60 +729,23 @@
       const bansInput = document.getElementById("bansInput");
       const topNInput = document.getElementById("topNInput");
       const datasetTextarea = document.getElementById("datasetTextarea");
-
       bansInput.value = state.bans;
       topNInput.value = state.topN;
-
-      bansInput.addEventListener("input", (e) => {
-        state.bans = e.target.value;
-        saveStorage();
-      });
-
-      topNInput.addEventListener("input", (e) => {
-        state.topN = Number(e.target.value || 10);
-        saveStorage();
-      });
-
+      bansInput.addEventListener("input", e => { state.bans = e.target.value; saveStorage(); });
+      topNInput.addEventListener("input", e => { state.topN = Number(e.target.value || 10); saveStorage(); });
       document.getElementById("generateBtn").addEventListener("click", runOptimizer);
       document.getElementById("runOptimizerBtn").addEventListener("click", runOptimizer);
-
-      document.getElementById("exportWorkspaceBtn").addEventListener("click", () => {
-        exportJson("lol-draft-workspace.json", {
-          players: state.players,
-          bans: state.bans,
-          data: state.data,
-          topN: state.topN,
-        });
-      });
-
+      document.getElementById("exportWorkspaceBtn").addEventListener("click", () => exportJson("lol-draft-workspace.json", { players: state.players, bans: state.bans, data: state.data, topN: state.topN }));
       document.getElementById("downloadSampleBtn").addEventListener("click", () => exportJson("lol-sample-data.json", SAMPLE_DATA));
-
       document.getElementById("loadDatasetBtn").addEventListener("click", () => {
         try {
           const parsed = JSON.parse(datasetTextarea.value);
           if (!parsed.champions || !parsed.synergy) throw new Error("JSON must include champions and synergy keys.");
-          state.data = parsed;
-          saveStorage();
-          renderPlayers();
-          renderDatasetOverview();
-          renderValidation();
-          runOptimizer();
-          datasetTextarea.value = "";
-        } catch (err) {
-          alert(`Import failed: ${err.message}`);
-        }
+          state.data = parsed; saveStorage(); renderPlayers(); renderDatasetOverview(); renderValidation(); runOptimizer(); datasetTextarea.value = "";
+        } catch (err) { alert(`Import failed: ${err.message}`); }
       });
-
-      document.getElementById("resetSampleBtn").addEventListener("click", () => {
-        state.data = JSON.parse(JSON.stringify(SAMPLE_DATA));
-        saveStorage();
-        renderPlayers();
-        renderDatasetOverview();
-        renderValidation();
-        renderResults();
-      });
-
-      document.getElementById("workspaceFileInput").addEventListener("change", (event) => {
+      document.getElementById("resetSampleBtn").addEventListener("click", () => { state.data = JSON.parse(JSON.stringify(SAMPLE_DATA)); saveStorage(); renderPlayers(); renderDatasetOverview(); renderValidation(); renderResults(); });
+      document.getElementById("workspaceFileInput").addEventListener("change", event => {
         const file = event.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
@@ -1041,30 +756,16 @@
             if (typeof parsed.bans === "string") state.bans = parsed.bans;
             if (parsed.data) state.data = parsed.data;
             if (parsed.topN) state.topN = Number(parsed.topN);
-            saveStorage();
-            document.getElementById("bansInput").value = state.bans;
-            document.getElementById("topNInput").value = state.topN;
-            renderPlayers();
-            renderDatasetOverview();
-            renderValidation();
-            renderResults();
-          } catch (err) {
-            alert(`Workspace import failed: ${err.message}`);
-          }
+            saveStorage(); bansInput.value = state.bans; topNInput.value = state.topN; renderPlayers(); renderDatasetOverview(); renderValidation(); renderResults();
+          } catch (err) { alert(`Workspace import failed: ${err.message}`); }
         };
         reader.readAsText(file);
       });
     }
 
     async function init() {
-      renderPlayers();
-      renderDatasetOverview();
-      renderValidation();
-      renderResults();
-      bindControls();
-      await loadChampionCatalog();
+      renderPlayers(); renderDatasetOverview(); renderValidation(); renderResults(); bindControls(); await loadChampionCatalog();
     }
-
     init();
   </script>
 </body>
